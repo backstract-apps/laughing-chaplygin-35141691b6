@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: laughing-chaplygin-35141691b6-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-b1fed0-coll-9a3697e7592249a4ba5ea617b1f1fb20/ # e.g. /infallible-naveen-... laughing-chaplygin-35141691b6/
+  scaleTargetRef:
+    name: laughing-chaplygin-35141691b6-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: laughing-chaplygin-35141691b6-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 300 # 5 min
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
